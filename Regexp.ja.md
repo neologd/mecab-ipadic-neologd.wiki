@@ -106,6 +106,7 @@
             return unicodedata.normalize('NFKC', c) if pt.match(c) else c
 
         s = ''.join(norm(x) for x in re.split(pt, s))
+        s = re.sub('－', '-', s)
         return s
 
     def remove_extra_spaces(s):
@@ -172,6 +173,8 @@
         assert "Coding the Matrix" == normalize_neologd("Coding the Matrix")
         assert "南アルプスの天然水Sparking Lemonレモン一絞り" == \
             normalize_neologd("南アルプスの　天然水　Ｓｐａｒｋｉｎｇ　Ｌｅｍｏｎ　レモン一絞り")
+        assert "南アルプスの天然水-Sparking*Lemon+レモン一絞り" == \
+            normalize_neologd("南アルプスの　天然水-　Ｓｐａｒｋｉｎｇ*　Ｌｅｍｏｎ+　レモン一絞り")
 
 ### Ruby (written by [kimoto](https://github.com/kimoto) and overlast)
 
@@ -250,7 +253,7 @@
       assert "PRML副読本", normalize_neologd("　　　ＰＲＭＬ　　副　読　本　　　")
       assert "Coding the Matrix", normalize_neologd("Coding the Matrix")
       assert "南アルプスの天然水Sparking Lemonレモン一絞り", normalize_neologd("南アルプスの　天然水　Ｓｐａｒｋｉｎｇ　Ｌｅｍｏｎ　レモン一絞り")
-      assert "南アルプスの天然水- Sparking*Lemon+レモン一絞り", normalize_neologd("南アルプスの　天然水-　Ｓｐａｒｋｉｎｇ*　Ｌｅｍｏｎ+　レモン一絞り")
+      assert "南アルプスの天然水-Sparking*Lemon+レモン一絞り", normalize_neologd("南アルプスの　天然水-　Ｓｐａｒｋｉｎｇ*　Ｌｅｍｏｎ+　レモン一絞り")
     end
 
 ### Perl
@@ -320,5 +323,5 @@
     $./test.pl "Coding the Matrix"
     Coding the Matrix
 
-    $./test.pl "南アルプスの　天然水　Ｓｐａｒｋｉｎｇ　Ｌｅｍｏｎ　レモン一絞り"
-    南アルプスの天然水Sparking Lemonレモン一絞り
+    $./test.pl "南アルプスの　天然水-　Ｓｐａｒｋｉｎｇ*　Ｌｅｍｏｎ+　レモン一絞り"
+    南アルプスの天然水-Sparking*Lemon+レモン一絞り
