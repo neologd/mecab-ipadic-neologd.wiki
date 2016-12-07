@@ -136,14 +136,15 @@
         def maketrans(f, t):
             return {ord(x): ord(y) for x, y in zip(f, t)}
 
-        s = s.translate(
-            maketrans('!"#$%&\'()*+,-./:;<=>?@[¥]^_`{|}~｡､･｢｣',
-                  '！”＃＄％＆’（）＊＋，−．／：；＜＝＞？＠［￥］＾＿｀｛｜｝〜。、・「」'))
         s = re.sub('[˗֊‐‑‒–⁃⁻₋−]+', '-', s)  # normalize hyphens
         s = re.sub('[﹣－ｰ—―─━ー]+', 'ー', s)  # normalize choonpus
         s = re.sub('[~∼∾〜〰～]', '', s)  # remove tildes
+        s = s.translate(
+            maketrans('!"#$%&\'()*+,-./:;<=>?@[¥]^_`{|}~｡､･｢｣',
+                  '！”＃＄％＆’（）＊＋，－．／：；＜＝＞？＠［￥］＾＿｀｛｜｝〜。、・「」'))
+
         s = remove_extra_spaces(s)
-        s = unicode_normalize('！”＃＄％＆’（）＊＋，−．／：；＜＞？＠［￥］＾＿｀｛｜｝〜', s)  # keep ＝,・,「,」
+        s = unicode_normalize('！”＃＄％＆’（）＊＋，－．／：；＜＞？＠［￥］＾＿｀｛｜｝〜', s)  # keep ＝,・,「,」
         s = re.sub('[’]', '\'', s)
         s = re.sub('[”]', '"', s)
         return s
@@ -152,7 +153,7 @@
         assert "0123456789" == normalize_neologd("０１２３４５６７８９")
         assert "ABCDEFGHIJKLMNOPQRSTUVWXYZ" == normalize_neologd("ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ")
         assert "abcdefghijklmnopqrstuvwxyz" == normalize_neologd("ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ")
-        assert "!\"#$%&'()*+,-./:;<>?@[¥]^_`{|}" == normalize_neologd("！”＃＄％＆’（）＊＋，−．／：；＜＞？＠［￥］＾＿｀｛｜｝")
+        assert "!\"#$%&'()*+,-./:;<>?@[¥]^_`{|}" == normalize_neologd("！”＃＄％＆’（）＊＋，－．／：；＜＞？＠［￥］＾＿｀｛｜｝")
         assert "＝。、・「」" == normalize_neologd("＝。、・「」")
         assert "ハンカク" == normalize_neologd("ﾊﾝｶｸ")
         assert "o-o" == normalize_neologd("o₋o")
@@ -200,7 +201,7 @@
       chil_reg = /(?:~|∼|∾|〜|〰|～)/
       norm.gsub!(chil_reg, '')
       norm.gsub!(/[ー]+/, "ー")
-      norm.tr!(%q{!"#$%&'()*+,-.\/:;<=>?@[¥]^_`{|}~｡､･｢｣"}, %q{！”＃＄％＆’（）＊＋，−．／：；＜＝＞？＠［￥］＾＿｀｛｜｝〜。、・「」})
+      norm.tr!(%q{!"#$%&'()*+,-.\/:;<=>?@[¥]^_`{|}~｡､･｢｣"}, %q{！”＃＄％＆’（）＊＋，－．／：；＜＝＞？＠［￥］＾＿｀｛｜｝〜。、・「」})
       norm.gsub!(/　/, " ")
       norm.gsub!(/ {1,}/, " ")
       norm.gsub!(/^[ ]+(.+?)$/, "\\1")
@@ -215,7 +216,7 @@
         norm.gsub!(%r{([\p{InCJKUnifiedIdeographs}\p{InHiragana}\p{InKatakana}\p{InHalfwidthAndFullwidthForms}\p{InCJKSymbolsAndPunctuation}]+)[ ]{1}([\p{InBasicLatin}]+)}, "\\1\\2")
       end
       norm.tr!(
-        %q{！”＃＄％＆’（）＊＋，−．／：；＜＞？＠［￥］＾＿｀｛｜｝〜},
+        %q{！”＃＄％＆’（）＊＋，－．／：；＜＞？＠［￥］＾＿｀｛｜｝〜},
         %q{!"#$%&'()*+,-.\/:;<>?@[¥]^_`{|}~}
       )
       norm
@@ -289,7 +290,7 @@
             my $chil_reg = '(?:~|∼|∾|〜|〰|～)';
             $norm =~ s|$chil_reg||g;
             $norm =~ s|[ー]+|ー|g;
-            $norm =~ tr/!"#$%&'()*+,-.\/:;<=>?@[¥]^_`{|}~｡､･｢｣/！”＃＄％＆’（）＊＋，−．／：；＜＝＞？＠［￥］＾＿｀｛｜｝〜。、・「」/;
+            $norm =~ tr/!"#$%&'()*+,-.\/:;<=>?@[¥]^_`{|}~｡､･｢｣/！”＃＄％＆’（）＊＋，－．／：；＜＝＞？＠［￥］＾＿｀｛｜｝〜。、・「」/;
             $norm =~ s|　| |g;
             $norm =~ s| {1,}| |g;
             $norm =~ s|^[ ]+(.+?)$|$1|g;
@@ -303,7 +304,7 @@
             while ($norm =~ m|([\p{InCJKUnifiedIdeographs}\p{InHiragana}\p{InKatakana}\p{InHalfwidthAndFullwidthForms}\p{InCJKSymbolsAndPunctuation}]+)[ ]{1}([\p{InBasicLatin}]+)|) {
                 $norm =~ s|([\p{InCJKUnifiedIdeographs}\p{InHiragana}\p{InKatakana}\p{InHalfwidthAndFullwidthForms}\p{InCJKSymbolsAndPunctuation}]+)[ ]{1}([\p{InBasicLatin}]+)|$1$2|g;
             }
-            $norm =~ tr/！”＃＄％＆’（）＊＋，−．／：；＜＞？＠［￥］＾＿｀｛｜｝/!"#$%&'()*+,-.\/:;<>?@[¥]^_`{|}/;
+            $norm =~ tr/！”＃＄％＆’（）＊＋，－．／：；＜＞？＠［￥］＾＿｀｛｜｝/!"#$%&'()*+,-.\/:;<>?@[¥]^_`{|}/;
        }
         return $norm;
     }
