@@ -20,7 +20,7 @@
 
     #!/usr/bin/env python
     # coding: utf-8
-    import Mecab
+    import MeCab
 
     input = u'すもももももももものうち'
     mt = MeCab.Tagger("-Ochasen -d /usr/local/lib/mecab/dic/mecab-ipadic-neologd/")
