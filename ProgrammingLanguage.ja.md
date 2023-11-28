@@ -27,7 +27,7 @@
     input = input.encode("utf-8")
     node = mt.parseToNode(input)
     while node:
-        print node.surface, node.feature
+        print(node.surface, node.feature)
         node = node.next
 
 
